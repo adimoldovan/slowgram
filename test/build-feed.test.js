@@ -2,7 +2,7 @@
 // This suite exercises the Node build pipeline (bin/feed-build.js + helpers),
 // which resolves paths via import.meta.url — that needs the real file: URL the
 // node environment provides, not jsdom's. No DOM is used here.
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vite-plus/test';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';

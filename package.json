@@ -1,53 +1,49 @@
 {
   "name": "slowgram",
   "version": "1.0.0",
-  "type": "module",
   "description": "an alternative to posting on instagram. add a photo once in a while, no stories, no likes, no comments, no ads, no tracking, no algorithms, no notifications, no pressure. just a photo.",
-  "bin": {
-    "slowgram": "bin/slowgram.js"
+  "homepage": "https://github.com/adimoldovan/slowgram",
+  "bugs": {
+    "url": "https://github.com/adimoldovan/slowgram/issues"
   },
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "clean:dist": "rm -rf dist",
-    "clean:deps": "rm -rf node_modules",
-    "lint": "eslint .",
-    "format": "prettier --write \"{src,bin}/**/*.{js,html,css}\" \"*.{js,html,css}\"",
-    "format:check": "prettier --check \"{src,bin}/**/*.{js,html,css}\" \"*.{js,html,css}\"",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "prepare": "git config core.hooksPath .githooks"
-  },
+  "license": "ISC",
+  "author": "Adrian Moldovan",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/adimoldovan/slowgram.git"
   },
-  "author": "Adrian Moldovan",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/adimoldovan/slowgram/issues"
+  "bin": {
+    "slowgram": "bin/slowgram.js"
   },
-  "homepage": "https://github.com/adimoldovan/slowgram",
-  "overrides": {
-    "esbuild": "^0.28.1",
-    "uuid": "^14.0.1"
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "clean:dist": "rm -rf dist",
+    "clean:deps": "rm -rf node_modules",
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "test": "vp test run",
+    "test:watch": "vp test",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3",
     "@aws-sdk/lib-storage": "^3",
-    "@eslint/js": "^10.0.1",
     "dist-exiftool": "^10.53.0",
-    "eslint": "^10.1.0",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.4.0",
     "jsdom": "^30.1.3",
     "node-exiftool": "^2.3.0",
     "node-vibrant": "^4.0.4",
-    "prettier": "^3.8.1",
     "sharp": "^0.35.5",
-    "vite": "^8.3.5",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.0.5"
+    "vite-plus": "1.5.0"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "uuid": "^14.0.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
+    "vitest": "5.1.0"
   }
 }

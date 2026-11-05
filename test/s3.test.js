@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { planSync, contentTypeFor, cacheControlFor, safeMirrorPath } from '../bin/s3.js';
 
 const f = (key, size) => ({ key, size, absPath: `/abs/${key}` });

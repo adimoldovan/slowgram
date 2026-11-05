@@ -91,7 +91,7 @@ export function photoPermalink(image, siteUrl, fallback) {
 // it was shot. Returns a new map; existing entries are never overwritten.
 export function resolvePublishedDates(images, existing, nowMs) {
   const firstRun = existing == null;
-  const map = { ...(existing || {}) };
+  const map = { ...existing };
   for (const image of images) {
     const id = photoId(image);
     if (!(id in map)) {

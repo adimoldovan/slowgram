@@ -1,6 +1,6 @@
 # slowgram
 
-A static photo gallery PWA. Photos are served from a CDN as responsive WebP images with EXIF metadata (camera, location, date). The frontend is vanilla JS bundled with Vite — no framework. Features a lightbox with swipe navigation and color-based filtering using dominant colors extracted from each photo. A CLI (`slowgram`) processes source images: resizes, converts to WebP, reads EXIF data, extracts colors via node-vibrant, and outputs a JSON feed.
+A static photo gallery PWA. Photos are served from a CDN as responsive WebP images with EXIF metadata (camera, location, date). The frontend is vanilla JS bundled with Vite+ — no framework. Features a lightbox with swipe navigation and color-based filtering using dominant colors extracted from each photo. A CLI (`slowgram`) processes source images: resizes, converts to WebP, reads EXIF data, extracts colors via node-vibrant, and outputs a JSON feed.
 
 ## Development
 
@@ -14,9 +14,9 @@ npm run preview       # preview production build locally
 ### Other commands
 
 ```bash
-npm run lint          # eslint
-npm run format        # prettier (write)
-npm run format:check  # prettier (check only)
+npm run check         # format check + lint (Vite+: oxfmt, oxlint)
+npm run fix           # format + lint autofix
+npm test              # tests (vitest)
 ```
 
 ## Publishing photos (build + sync)

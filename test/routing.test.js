@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { decodeSlug, PHOTO_PATH_PATTERN } from '../src/index';
 import { photoPath } from '../src/photo-id';
 

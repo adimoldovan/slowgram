@@ -2,8 +2,7 @@
 
 echo "Running pre-push checks..."
 
-npm run lint || exit 1
-npm run format:check || exit 1
-npm run test || exit 1
+npm run check || exit 1
+npm test || exit 1
 
 echo "All checks passed."

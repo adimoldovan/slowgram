@@ -1,6 +1,13 @@
 // @vitest-environment node
-import { describe, it, expect } from 'vitest';
-import { colorEnabled, animationEnabled, makePalette, renderBar, pluralize, Ui } from '../bin/ui.js';
+import { describe, it, expect } from 'vite-plus/test';
+import {
+  colorEnabled,
+  animationEnabled,
+  makePalette,
+  renderBar,
+  pluralize,
+  Ui,
+} from '../bin/ui.js';
 
 describe('colorEnabled', () => {
   it('is on for a TTY with no color env vars', () => {
@@ -77,7 +84,10 @@ function fakeStream(isTTY) {
   return {
     isTTY,
     columns: 80,
-    write: (s) => { chunks.push(s); return true; },
+    write: (s) => {
+      chunks.push(s);
+      return true;
+    },
     output: () => chunks.join(''),
     clearLine: () => {},
     cursorTo: () => {},
@@ -97,7 +107,10 @@ describe('Ui controller', () => {
     ui.phase('Process', 'photo-1');
     ui.success('built photo-1');
     ui.warn('a warning');
-    ui.summary('Summary', [['processed', '3'], ['reused', '1']]);
+    ui.summary('Summary', [
+      ['processed', '3'],
+      ['reused', '1'],
+    ]);
     ui.stop();
     const out = stream.output();
     expect(out).toContain('Summary');

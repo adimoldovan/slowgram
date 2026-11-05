@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import {
   toRfc822,
   toMonthYear,
@@ -75,9 +75,7 @@ describe('buildItemDescription', () => {
     expect(html).toContain('src="https://cdn/x/x-1920w.webp"');
     expect(html).toContain('srcset="https://cdn/x/x-320w.webp 320w');
     expect(html).toContain('alt="Sunset"');
-    expect(html).toContain(
-      '<p>Sunset<br />Lisbon, Portugal · June 2026<br />Fujifilm X100V</p>'
-    );
+    expect(html).toContain('<p>Sunset<br />Lisbon, Portugal · June 2026<br />Fujifilm X100V</p>');
   });
 
   it('drops empty meta lines so blank fields leave no stray <br />', () => {
