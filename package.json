@@ -41,9 +41,8 @@
     "vite-plus": "1.5.0"
   },
   "overrides": {
-    "esbuild": "^0.28.1",
-    "uuid": "^14.0.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
     "vitest": "5.1.0"
-  }
+  },
+  "packageManager": "npm@11.19.1"
 }

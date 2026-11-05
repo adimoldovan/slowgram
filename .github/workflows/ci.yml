@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: 'pages'
@@ -19,29 +17,32 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         with:
           node-version: '22'
+          cache: true
+          run-install: |
+            - args: ['--frozen-lockfile']
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Format and lint
-        run: npm run check
+        run: vp check
 
       - name: Test
-        run: npm run test
+        run: vp test run
 
       - name: Build
-        run: npm run build
+        run: vp build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
@@ -54,6 +55,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
