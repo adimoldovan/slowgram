@@ -177,6 +177,33 @@ describe('extractColors', () => {
   });
 });
 
+describe('color filter order', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('sorts named and hex colors by hue', async () => {
+    const photos = [
+      {
+        src: { path: '/a', src: 'f.webp', set: ['t.webp 320w'] },
+        colors: [
+          { color: 'blue', population: 1 },
+          { color: '#00ff00', population: 1 },
+          { color: 'red', population: 1 },
+        ],
+      },
+    ];
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => photos }));
+
+    const container = await getPhotosGallery();
+    const colors = [...container.querySelectorAll('.color-bar-segment')].map(
+      (seg) => seg.dataset.color
+    );
+
+    expect(colors.slice(0, 3)).toEqual(['red', '#00ff00', 'blue']);
+  });
+});
+
 describe('compareByPopulation', () => {
   it('sorts matching photos by population desc, then original order asc', () => {
     const color = '#ff0000';
